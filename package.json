@@ -1,0 +1,146 @@
+{
+  "$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
+  "name": "vicinae-pinyin",
+  "title": "Pinyin Search",
+  "description": "Search installed applications, open windows, local files, and Vicinae commands using Chinese Pinyin.",
+  "author": "Ast3ng",
+  "license": "MIT",
+  "categories": [
+    "Productivity",
+    "System"
+  ],
+  "icon": "extension_icon.png",
+  "commands": [
+    {
+      "name": "search",
+      "title": "Pinyin Search",
+      "description": "Search apps, windows, files, and commands with Chinese Pinyin",
+      "mode": "view",
+      "keywords": [
+        "pinyin",
+        "py",
+        "拼音",
+        "搜索",
+        "search"
+      ]
+    }
+  ],
+  "preferences": [
+    {
+      "name": "defaultScope",
+      "title": "Default Search Scope",
+      "description": "Initial category filter when opening Pinyin Search.",
+      "required": false,
+      "type": "dropdown",
+      "default": "all",
+      "data": [
+        {
+          "title": "All Categories",
+          "value": "all"
+        },
+        {
+          "title": "Applications",
+          "value": "app"
+        },
+        {
+          "title": "Open Windows",
+          "value": "window"
+        },
+        {
+          "title": "Local Files",
+          "value": "file"
+        },
+        {
+          "title": "Vicinae Commands",
+          "value": "command"
+        }
+      ]
+    },
+    {
+      "name": "searchPaths",
+      "title": "File Search Paths",
+      "description": "Comma or newline separated directories to scan for local files.",
+      "required": false,
+      "type": "textfield",
+      "default": "~/Desktop, ~/Documents, ~/Downloads"
+    },
+    {
+      "name": "maxFileDepth",
+      "title": "Max Directory Depth",
+      "description": "Maximum directory traversal depth (1-8).",
+      "required": false,
+      "type": "textfield",
+      "default": "4"
+    },
+    {
+      "name": "maxFiles",
+      "title": "Max Indexed Files",
+      "description": "Maximum number of local files and directories to index (100-20000).",
+      "required": false,
+      "type": "textfield",
+      "default": "3000"
+    },
+    {
+      "name": "includeHiddenFiles",
+      "title": "Hidden Files",
+      "description": "Whether to index hidden files and directories starting with '.'.",
+      "required": false,
+      "type": "checkbox",
+      "default": false,
+      "label": "Include hidden files and directories (starting with '.')"
+    },
+    {
+      "name": "enableApps",
+      "title": "Applications",
+      "description": "Enable searching installed applications.",
+      "required": false,
+      "type": "checkbox",
+      "default": true,
+      "label": "Search installed applications"
+    },
+    {
+      "name": "enableWindows",
+      "title": "Open Windows",
+      "description": "Enable searching open windows.",
+      "required": false,
+      "type": "checkbox",
+      "default": true,
+      "label": "Search open windows"
+    },
+    {
+      "name": "enableFiles",
+      "title": "Local Files",
+      "description": "Enable searching local files and directories.",
+      "required": false,
+      "type": "checkbox",
+      "default": true,
+      "label": "Search local files and directories"
+    },
+    {
+      "name": "enableCommands",
+      "title": "Vicinae Commands",
+      "description": "Enable searching Vicinae loaded commands.",
+      "required": false,
+      "type": "checkbox",
+      "default": true,
+      "label": "Search Vicinae loaded commands"
+    }
+  ],
+  "scripts": {
+    "dev": "vici develop",
+    "build": "vici build",
+    "lint": "vici lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@vicinae/api": "^0.29.0",
+    "pinyin-pro": "^3.26.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.0.0"
+  }
+}
