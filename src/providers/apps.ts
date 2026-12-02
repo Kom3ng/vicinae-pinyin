@@ -52,11 +52,15 @@ export async function launchApp(
   app: Application,
   newInstance = false
 ): Promise<void> {
-  if (newInstance && app.id) {
-    await execFileAsync("vicinae", ["app", "launch", "--new", app.id], {
-      timeout: 5000,
-    });
+  if (!app.id) {
+    await open(app.path);
     return;
   }
-  await open(app.path, app);
+
+  // `open(target, app)` means "open target with app", which makes Vicinae pass
+  // the .desktop file as an argument to the app binary. Launch via the CLI instead.
+  const args = newInstance
+    ? ["app", "launch", "--new", app.id]
+    : ["app", "launch", app.id];
+  await execFileAsync("vicinae", args, { timeout: 5000 });
 }
